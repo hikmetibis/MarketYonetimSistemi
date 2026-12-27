@@ -1,0 +1,120 @@
+﻿@model MarketYonetimSistemi.Models.UrunEkleModel
+
+@{
+    ViewData["Title"] = "Yeni Ürün Ekle";
+}
+
+<div class="container mt-4">
+
+    <h1>Yeni Ürün Ekle</h1>
+
+    <div class="card shadow-sm mt-4">
+        <div class="card-body">
+
+            <form asp-controller="Urun"
+                  asp-action="Ekle"
+                  method="post">
+
+                <div asp-validation-summary="All"
+                     class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label class="form-label">Ürün Adı</label>
+                    <input asp-for="UrunAdi"
+                           class="form-control"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Barkod</label>
+                    <input asp-for="Barkod"
+                           class="form-control"
+                           required />
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Kategori</label>
+
+                        <select asp-for="KategoriID"
+                                asp-items="ViewBag.Kategoriler"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                Kategori seçiniz
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Tedarikçi</label>
+
+                        <select asp-for="TedarikciID"
+                                asp-items="ViewBag.Tedarikciler"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                Tedarikçi seçiniz
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Alış Fiyatı (TL)
+                        </label>
+
+                        <input asp-for="AlisFiyati"
+                               type="text"
+                               inputmode="decimal"
+                               class="form-control"
+                               required />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Satış Fiyatı (TL)
+                        </label>
+
+                        <input asp-for="SatisFiyati"
+                               type="text"
+                               inputmode="decimal"
+                               class="form-control"
+                               required />
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Başlangıç Stok Miktarı
+                    </label>
+
+                    <input asp-for="StokMiktari"
+                           type="number"
+                           min="0"
+                           class="form-control"
+                           required />
+                </div>
+
+                <button type="submit"
+                        class="btn btn-success">
+                    Ürünü Kaydet
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    İptal
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
